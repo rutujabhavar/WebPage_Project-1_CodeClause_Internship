@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recipe App</title>
+
+    <!-- ICONS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- ================= LOGIN SECTION ================= -->
+    <div id="loginSection">
+        <div class="login-container">
+            <h2>Login to Recipe App</h2>
+
+            <form id="loginForm">
+                <input type="text" id="username" placeholder="Username" required>
+                <input type="password" id="password" placeholder="Password" required>
+                <button type="submit">Login</button>
+            </form>
+        </div>
+    </div>
+
+
+
+    <!-- ================= MAIN APP SECTION ================= -->
+    <div id="appSection" style="display:none;">
+
+        <div class="app-center">
+            <h1><i class="fas fa-utensils"></i> Recipe App</h1>
+
+            <div class="header-buttons center-buttons">
+                <button id="themeToggle">🌙 Dark Mode</button>
+                <button onclick="showAddRecipeForm()">Add Recipe</button>
+            </div>
+        </div>
+
+        <!-- RECIPE CARDS -->
+        <div id="recipeContainer" class="recipe-container"></div>
+
+    </div>
+
+
+
+    <!-- ================= POPUP FORM + OVERLAY ================= -->
+
+    <div id="overlay" class="overlay" style="display:none;"></div>
+
+    <div id="recipeFormContainer" class="form-container" style="display:none;">
+        <h2 id="formTitle">Add Recipe</h2>
+
+        <form id="recipeForm">
+            <input type="text" id="recipeName" placeholder="Recipe Name" required>
+
+            <textarea id="ingredients" placeholder="Ingredients (comma separated)" required></textarea>
+
+            <textarea id="instructions" placeholder="Instructions" required></textarea>
+
+            <input type="file" id="image" accept="image/*">
+
+            <label>Rating:</label>
+            <div id="rating" class="rating">
+                <span data-value="1">&#9733;</span>
+                <span data-value="2">&#9733;</span>
+                <span data-value="3">&#9733;</span>
+                <span data-value="4">&#9733;</span>
+                <span data-value="5">&#9733;</span>
+            </div>
+
+            <button type="submit">Save Recipe</button>
+            <button type="button" onclick="hideAddRecipeForm()">Cancel</button>
+        </form>
+    </div>
+
+
+
+    <!-- ================= LOGOUT BUTTON ================= -->
+    <div class="logout-container">
+        <button onclick="logout()" class="logout-btn">Logout</button>
+    </div>
+
+
+
+    <!-- ================= SCRIPT ================= -->
+    <script src="script.js"></script>
+
+</body>
+</html>
+

@@ -1,0 +1,247 @@
+:root {
+    --primary: #ff914d;
+    --primary-dark: #e67e22;
+    --bg-light: #fafafa;
+    --bg-dark: #1f1f1f;
+    --text-light: #222;
+    --text-dark: #eee;
+    --card-light: #fff;
+    --card-dark: #2a2a2a;
+}
+
+/* Body & Login */
+body {
+    font-family: 'Segoe UI', sans-serif;
+    margin: 0;
+    background: var(--bg-light);
+    color: var(--text-light);
+    transition: background 0.3s, color 0.3s;
+}
+
+#loginSection {
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=1350&q=80') no-repeat center center/cover;
+}
+
+#loginSection .login-container {
+    width: 90%;
+    max-width: 400px;
+    background: rgba(255, 255, 255, 0.95);
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.3);
+    text-align: center;
+    opacity: 0;
+    transform: translateY(50px);
+    animation: fadeSlideUp 1s forwards;
+}
+
+@keyframes fadeSlideUp {
+    to { opacity: 1; transform: translateY(0); }
+}
+
+#loginSection h2 { color: var(--text-light); }
+
+input, textarea, button {
+    width: 100%;
+    margin: 8px 0;
+    padding: 10px;
+    box-sizing: border-box;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+}
+
+button {
+    background: var(--primary);
+    color: white;
+    border: none;
+    cursor: pointer;
+    transition: 0.3s all;
+}
+
+button:hover {
+    background: var(--primary-dark);
+    transform: scale(1.05);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+/* Header */
+header {
+    background: var(--primary);
+    color: white;
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.header-buttons button {
+    margin-left: 8px;
+}
+
+/* Form & Recipe Cards */
+.form-container {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 90%;
+    max-width: 400px;
+
+    background: var(--card-light);
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 0 25px rgba(0,0,0,0.35);
+
+    z-index: 10000;
+    display: none; /* stays hidden until opened */
+
+    transition: background 0.3s, color 0.3s;
+}
+
+
+.recipe-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 20px;
+}
+
+.recipe-card {
+    background: var(--card-light);
+    color: var(--text-light);
+    border-radius: 15px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.2);
+    margin: 12px;
+    width: 300px;
+    padding: 20px;
+    transition: background 0.3s, color 0.3s;
+}
+
+.recipe-card img {
+    width: 100%;
+    border-radius: 10px;
+    margin-bottom: 10px;
+}
+
+/* Actions */
+.recipe-card .actions {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 10px;
+}
+
+.recipe-card .actions button {
+    width: 48%;
+}
+
+/* Rating */
+.rating span, .card-star {
+    font-size: 25px;
+    cursor: pointer;
+    color: #ccc;
+    transition: color 0.3s;
+}
+
+.rating span.selected, .card-star.filled-star {
+    color: var(--primary);
+}
+
+/* Dark Mode */
+body.dark-mode {
+    background: var(--bg-dark);
+    color: var(--text-dark);
+}
+
+body.dark-mode .form-container, 
+body.dark-mode .recipe-card {
+    background: var(--card-dark);
+    color: var(--text-dark);
+}
+
+
+
+
+
+
+
+/* Centering app title and buttons on the main page */
+.app-center {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 50vh; /* center vertically in top half of page */
+    text-align: center;
+}
+
+.app-center h1 {
+    font-size: 3em;
+    margin-bottom: 20px;
+}
+
+.center-buttons {
+    display: flex;
+    gap: 15px; /* space between buttons */
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-bottom: 40px;
+}
+
+.center-buttons button {
+    padding: 10px 18px;
+    font-size: 1em;
+}
+
+
+
+
+
+
+
+
+
+
+#logoutBtn {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  background: #ff5252;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+}
+
+#logoutBtn:hover {
+  background: #e04848;
+}
+
+
+
+
+.logout-container{
+    text-align:center;
+    margin-top:40px;
+    margin-bottom:20px;
+}
+
+.logout-btn{
+    background:#fe7200;
+    color:white;
+    padding:10px 18px;
+    border:none;
+    border-radius:6px;
+    cursor:pointer;
+}
+
+.logout-btn:hover{
+    opacity:0.8;
+}
+
